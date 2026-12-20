@@ -63,7 +63,6 @@ h1{font-size:1.4rem; margin:0 0 8px; font-weight:700}
   backdrop-filter:blur(6px); transition:transform .15s ease, border-color .15s ease;
 }
 .link:hover,.link:focus-visible{transform:translateY(-2px); border-color:var(--accent); outline:none}
-.link:active{transform:scale(.98)}
 .ico{font-size:1.3rem; width:28px; text-align:center; flex:none}
 .label{flex:1; text-align:left}
 .arrow{color:var(--accent); flex:none}
@@ -71,7 +70,7 @@ h1{font-size:1.4rem; margin:0 0 8px; font-weight:700}
 .link.featured .arrow{color:var(--on-accent)}
 
 .cover{position:absolute; top:0; left:0; right:0; height:var(--cover-h); overflow:hidden; z-index:0}
-.cover img{width:100%; height:100%; object-fit:cover; object-position:center 32%; display:block}
+.cover img{position:absolute; left:0; top:-18%; width:100%; height:118%; object-fit:cover; object-position:center 32%; display:block; will-change:transform}
 .cover::after{content:""; position:absolute; inset:auto 0 0 0; height:90px; background:linear-gradient(to top,var(--bg2),transparent)}
 .avatar{position:relative; z-index:1}
 .ico.brand{width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center}
@@ -106,12 +105,35 @@ footer{animation:fade 1s ease 1.3s backwards}
 @media (prefers-reduced-motion: reduce){.leaves,.cover,.avatar,h1,.bio,#links > *,footer{animation:none}}
 .theme-btn{position:fixed; top:calc(env(safe-area-inset-top,0px) + 14px); right:14px; z-index:5; width:42px; height:42px; border-radius:50%; border:1px solid var(--border); background:var(--card); color:var(--text); display:flex; align-items:center; justify-content:center; cursor:pointer; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:var(--shadow); padding:0; transition:transform .25s ease, border-color .15s ease; animation:fade 1s ease 1.4s backwards}
 .theme-btn:hover,.theme-btn:focus-visible{border-color:var(--accent); outline:none}
-.theme-btn:active{transform:scale(.9)}
 .theme-btn svg{position:absolute; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:opacity .35s ease, transform .55s cubic-bezier(.32,.72,0,1)}
 .i-sun{opacity:0; transform:rotate(-90deg) scale(.5)}
 :root[data-theme="dark"] .i-sun{opacity:1; transform:none}
 :root[data-theme="dark"] .i-moon{opacity:0; transform:rotate(90deg) scale(.5)}
 @media (prefers-reduced-motion: reduce){.theme-btn,.theme-btn svg{transition:none; animation:none}}
+.share-btn{right:auto; left:14px}
+.theme-btn{overflow:hidden}
+.link,.sublink{position:relative; overflow:hidden}
+.bio{min-height:1.6em}
+.bio .tag{display:inline-block; transition:opacity .38s ease, transform .38s ease}
+.bio .tag.out{opacity:0; transform:translateY(-8px)}
+.bio .tag.pre{opacity:0; transform:translateY(8px)}
+.toast{position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom,0px) + 24px); transform:translate(-50%,20px); background:var(--text); color:var(--bg1); padding:10px 18px; border-radius:999px; font-size:.9rem; font-weight:500; opacity:0; pointer-events:none; z-index:10; transition:opacity .3s ease, transform .45s cubic-bezier(.32,.72,0,1)}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.bio .tag,.toast{transition:none}}
+.link,.sublink,.theme-btn{--mx:50%; --my:50%}
+.link{transition:transform .15s ease, border-color .15s ease, scale .6s cubic-bezier(.34,1.56,.64,1), box-shadow .45s ease, backdrop-filter .45s ease, -webkit-backdrop-filter .45s ease}
+.sublink{transition:opacity .45s ease, transform .6s cubic-bezier(.32,.72,0,1), border-color .15s ease, scale .6s cubic-bezier(.34,1.56,.64,1), box-shadow .45s ease}
+.subwrap.open .sublink:nth-child(1){transition-delay:.08s,.08s,0s,0s,0s}
+.subwrap.open .sublink:nth-child(2){transition-delay:.18s,.18s,0s,0s,0s}
+.theme-btn{transition:transform .25s ease, border-color .15s ease, scale .6s cubic-bezier(.34,1.56,.64,1), box-shadow .45s ease}
+.link::after,.sublink::after,.theme-btn::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .5s ease;
+  background:radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.5), rgba(255,255,255,.16) 32%, transparent 62%), linear-gradient(135deg, rgba(255,255,255,.3), transparent 42%, rgba(255,255,255,.1));
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.85), inset 0 -1.5px 1px rgba(255,255,255,.3), inset 0 0 22px rgba(255,255,255,.26)}
+.link.glass::after,.sublink.glass::after,.theme-btn.glass::after{opacity:1; transition-duration:.12s}
+.link.glass,.sublink.glass{scale:1.04; border-color:rgba(255,255,255,.75); box-shadow:0 12px 32px rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.1)}
+.link.glass{-webkit-backdrop-filter:blur(16px) saturate(1.9) brightness(1.08); backdrop-filter:blur(16px) saturate(1.9) brightness(1.08)}
+.theme-btn.glass{scale:1.2; border-color:rgba(255,255,255,.75); box-shadow:0 10px 26px rgba(0,0,0,.22)}
+@media (prefers-reduced-motion: reduce){.link.glass,.sublink.glass,.theme-btn.glass{scale:none}}
 footer{margin-top:30px; font-size:.8rem; color:var(--muted)}
 </style>
 <script>
@@ -131,6 +153,10 @@ document.documentElement.setAttribute("data-theme",t)})();
   <footer id="foot"></footer>
 </main>
 
+<button class="theme-btn share-btn" id="shareBtn" type="button" aria-label="แชร์ลิงก์" title="แชร์ลิงก์">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="theme-btn" id="themeBtn" type="button" aria-label="สลับโหมดสว่างและมืด" title="สลับโหมดสว่าง/มืด">
   <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -139,7 +165,9 @@ document.documentElement.setAttribute("data-theme",t)})();
 /* ===== CONFIG: แก้ไขตรงนี้ได้เลย ===== */
 const CONFIG = {
   name: "ppwarakorn",
-  bio: "#รักบลอนด์ #แว่นตาขีด #pcxไฟรุ้ง #หมวยยิ้มหวาน",
+  bio: "",
+  shareUrl: "https://ppwarakorn.github.io/pplink/",
+  tags: ["#รักบลอนด์", "#แว่นตาขีด", "#pcxไฟรุ้ง", "#หมวยยิ้มหวาน"],
   avatar: "data:image/jpeg;base64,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",        // ใส่อีโมจิ หรือ URL รูปภาพก็ได้
   footer: "© 2026 ppwarakorn",
   links: [
@@ -150,12 +178,13 @@ const CONFIG = {
     { icon:"tiktok", label:"TikTok", url:"https://www.tiktok.com/@p._warzk0rn" },
     { icon:"facebook", label:"Facebook", url:"https://www.facebook.com/share/1A2ekD2DsN/" },
     { icon:"line", label:"LINE", url:"https://line.me/ti/p/WJogcEtHiQ" },
-    { icon:"spotify", label:"Fav song <3", url:"https://open.spotify.com/track/7nQSPiX1wmmdZ6vKWEKtj7" }
+    { icon:"spotify", label:"Fav song <3", url:"https://open.spotify.com/track/7nQSPiX1wmmdZ6vKWEKtj7" },
+    { icon:"mail", label:"Email", url:"mailto:ppwarakorn2012@gmail.com" }
   ]
 };
 /* ===================================== */
 
-const ICONS = {"instagram": {"p": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "bg": "linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)"}, "tiktok": {"p": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "bg": "#000"}, "facebook": {"p": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "bg": "#1877f2"}, "line": {"p": "M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314", "bg": "#06c755"}, "spotify": {"p": "M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z", "bg": "#1db954"}};
+const ICONS = {"instagram": {"p": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "bg": "linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)"}, "tiktok": {"p": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "bg": "#000"}, "facebook": {"p": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "bg": "#1877f2"}, "line": {"p": "M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314", "bg": "#06c755"}, "spotify": {"p": "M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z", "bg": "#1db954"}, "mail": {"p": "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z", "bg": "#ea4335"}};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeUrl(u){return /^(https?:|mailto:|tel:)/i.test(u) ? u : "#"}
 
@@ -220,6 +249,94 @@ document.getElementById("themeBtn").addEventListener("click", () => {
   const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
   root.setAttribute("data-theme", next);
   try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+/* แฮชแท็กสลับไปมา */
+(function () {
+  const bio = document.getElementById("bio"), tags = CONFIG.tags || [];
+  if (!tags.length) return;
+  bio.setAttribute("aria-label", tags.join(" "));
+  const span = document.createElement("span");
+  span.className = "tag"; span.textContent = tags[0];
+  bio.textContent = ""; bio.appendChild(span);
+  if (tags.length < 2) return;
+  let i = 0;
+  setInterval(() => {
+    span.classList.add("out");
+    setTimeout(() => {
+      i = (i + 1) % tags.length;
+      span.style.transition = "none";
+      span.classList.remove("out"); span.classList.add("pre");
+      span.textContent = tags[i];
+      void span.offsetWidth;
+      span.style.transition = "";
+      span.classList.remove("pre");
+    }, 380);
+  }, 2800);
+})();
+
+/* ภาพปกขยับตามการเลื่อนหน้า */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const img = document.getElementById("coverimg"), cover = img.parentElement;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const y = Math.min(Math.max(window.scrollY, 0) * 0.35, cover.offsetHeight * 0.18);
+    img.style.transform = "translate3d(0," + y.toFixed(1) + "px,0)";
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+
+/* เอฟเฟกต์ liquid glass ตอนกดปุ่ม */
+(function () {
+  const SEL = ".link, .sublink, .theme-btn";
+  let cur = null, t0 = 0;
+  function pos(el, e) {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }
+  document.addEventListener("pointerdown", e => {
+    const el = e.target.closest(SEL);
+    if (!el) return;
+    cur = el; t0 = performance.now(); pos(el, e); el.classList.add("glass");
+  });
+  document.addEventListener("pointermove", e => { if (cur) pos(cur, e); });
+  function end() {
+    if (!cur) return;
+    const el = cur; cur = null;
+    setTimeout(() => el.classList.remove("glass"), Math.max(0, 220 - (performance.now() - t0)));
+  }
+  document.addEventListener("pointerup", end);
+  document.addEventListener("pointercancel", end);
+})();
+
+/* ปุ่มแชร์ */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const url = CONFIG.shareUrl || location.href;
+  try {
+    if (navigator.share) { await navigator.share({ title: CONFIG.name, url: url }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {}
+  if (!ok) {
+    try {
+      const t = document.createElement("textarea");
+      t.value = url; t.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(t); t.select();
+      ok = document.execCommand("copy"); t.remove();
+    } catch (e) {}
+  }
+  showToast(ok ? "คัดลอกลิงก์แล้ว ✓" : "คัดลอกไม่สำเร็จ ลองคัดลอกจากแถบที่อยู่");
 });
 </script>
 </body>
